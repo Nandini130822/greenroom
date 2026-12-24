@@ -23,26 +23,45 @@
 .start .clock b{color:inherit}
 .js .start:not(.open) .edge{color:var(--ink)}
 
-/* instagram: the handle in the middle, posts pinned loosely around it */
-.insta{position:relative;height:100svh;min-height:100svh;overflow:hidden;background:var(--bg);display:grid;place-items:center}
-.insta-in{position:relative;z-index:1;display:grid;justify-items:center;gap:clamp(16px,3.4svh,34px)}
-.insta h2{font-size:5.4vw;line-height:1;color:var(--accent);white-space:nowrap}
-.shot{position:absolute;height:var(--h);aspect-ratio:4/5;overflow:hidden}
-.shot img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
-.shot:hover img{transform:scale(1.05)}
-.s1{--h:min(38svh,22vw);left:0;top:16svh}
-.s2{--h:min(27svh,17vw);left:21vw;bottom:0}
-.s3{--h:min(24svh,15vw);left:37vw;top:var(--top)}
-.s4{--h:min(24svh,15vw);left:54vw;bottom:5svh}
-.s5{--h:min(40svh,23vw);right:0;bottom:12svh}
-.s6{--h:min(27svh,17vw);right:19vw;top:var(--top)}
+/* the gallery: a wall of 24 photos larger than the screen, dragged in any direction (six.js places them) */
+.frames{position:relative;height:100svh;min-height:100svh;overflow:hidden;background:var(--bg);color:var(--ink)}
+.plane{position:absolute;inset:0;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.plane.held{cursor:grabbing}
+.plane button{position:absolute;left:0;top:0;width:var(--w,22vw);padding:0;border:0;background:none;overflow:hidden;cursor:inherit;will-change:transform}
+.plane img{width:100%;height:100%;object-fit:cover;pointer-events:none;transition:transform 1.2s var(--ease)}
+.plane:not(.held) button:hover img{transform:scale(1.04)}
+.plane button:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.frames-in{position:absolute;left:0;bottom:0;background:var(--bg);padding:clamp(18px,3.4svh,36px) clamp(24px,3vw,54px) var(--bot) var(--pad);pointer-events:none}
+.frames h2{font-size:clamp(32px,min(4.4vw,9svh),96px);line-height:1.04}
+.frames-in p{margin-top:.5em;font-size:clamp(16px,min(1.35vw,2.8svh),21px);line-height:1.4}
+.big{position:fixed;inset:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;border:0;padding:clamp(56px,8svh,80px) var(--pad) clamp(16px,3svh,30px);background:var(--bg);color:var(--ink)}
+.big[open]{display:flex;flex-direction:column;align-items:center;gap:14px;animation:big .45s var(--ease)}
+.big img{flex:1;min-height:0;width:100%;object-fit:contain}
+.big p{font-size:16px;line-height:1.4;text-align:center}
+.big button{position:absolute;right:calc(var(--pad) - 12px);top:8px;width:44px;height:44px;border:0;background:none;color:inherit;display:grid;place-items:center}
+.big svg{width:24px;height:24px;stroke:currentColor;stroke-width:1.7;fill:none}
+@keyframes big{from{opacity:0;transform:scale(.97)}}
+
+/* the reels: a queue of clips, the front one plays, then the next steps forward (six.js) */
+.reels{--rh:min(80svh,60vw);--rw:calc(var(--rh)*.5625);--dx:46vw;position:relative;height:100svh;min-height:100svh;overflow:hidden;background:var(--bg);color:var(--ink)}
+.deck{position:absolute;left:var(--dx);right:var(--pad);top:calc(50% + 24px);height:var(--rh);transform:translateY(-50%);--step:calc((100vw - var(--dx) - var(--pad) - var(--rw))/3)}
+.rl{--i:0;position:absolute;left:0;top:0;width:var(--rw);height:100%;padding:0;border:0;background:#0a0a0a;overflow:hidden;transform-origin:100% 50%;transform:translateX(calc(var(--i)*var(--step))) scale(calc(1 - var(--i)*.13));z-index:calc(9 - var(--i));transition:transform .95s var(--ease),opacity .6s;touch-action:pan-y}
+.rl video{width:100%;height:100%;object-fit:cover;display:block}
+.rl::after{content:"";position:absolute;inset:0;background:#0a0a0a;opacity:calc(var(--i)*.2);transition:opacity .95s}
+.rl:hover::after{opacity:calc(var(--i)*.08)}
+.rl.off{opacity:0;pointer-events:none}
+.rl.gone{opacity:0;transform:translateX(-34%) scale(.94);z-index:10}
+.reels-in{position:absolute;left:var(--pad);top:calc(50% + 24px);transform:translateY(-50%);width:calc(var(--dx) - var(--pad)*2);display:grid;justify-items:start;gap:clamp(16px,3.4svh,34px)}
+.reels h2{font-size:clamp(44px,min(8.2vw,17svh),190px);line-height:.98}
+.cap{font-size:clamp(17px,min(1.7vw,3.4svh),27px);line-height:1.35;min-height:1.35em}
+.ticks{display:flex;gap:6px;width:min(100%,360px)}
+.ticks i{flex:1;height:2px;background:linear-gradient(var(--accent),var(--accent)) 0/calc(var(--t,0)*100%) 100% no-repeat,color-mix(in srgb,currentColor 22%,transparent)}
 @media (max-aspect-ratio:1/1){
-  .insta h2{font-size:9.6vw}
-  .s1{--h:min(29svh,50vw);top:var(--top)}
-  .s2{--h:min(24svh,40vw);left:var(--pad);bottom:9svh}
-  .s3,.s4{display:none}
-  .s5{--h:min(33svh,56vw);bottom:0}
-  .s6{--h:min(21svh,38vw);right:var(--pad);top:calc(var(--top) + 5svh)}
+  .reels{--rh:min(52svh,118vw);--dx:var(--pad)}
+  .deck{top:var(--top);transform:none}
+  .reels-in{top:auto;bottom:var(--bot);transform:none;width:auto;right:var(--pad);gap:clamp(9px,1.7svh,24px)}
+  .reels h2{font-size:clamp(34px,min(12vw,6.6svh),104px)}
+  .reels h2 br{display:none}
 }
 
 /* light and dark switch: moon on the white page, sun on the black one */
