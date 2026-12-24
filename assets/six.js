@@ -32,13 +32,13 @@
     open('https://wa.me/918130068346?text=' + encodeURIComponent(msg), '_blank', 'noopener');
   };
 
-  /* the banner photo opens from a small window to the full screen as it scrolls in */
-  const banner = document.querySelector('.banner'), frame = document.querySelector('.banner .frame');
+  /* the room photo opens from a small window to the full screen as it scrolls in */
+  const view = document.querySelector('.view'), frame = document.querySelector('.view .frame');
   if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
   let queued = false;
   const widen = () => {
     queued = false;
-    const top = banner.getBoundingClientRect().top;
+    const top = view.getBoundingClientRect().top;
     frame.style.setProperty('--o', Math.max(0, Math.min(1, (1 - top / innerHeight) * 1.04)).toFixed(3));
   };
   const queue = () => { if (!queued) { queued = true; requestAnimationFrame(widen); } };
