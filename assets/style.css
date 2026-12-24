@@ -20,7 +20,7 @@
 }
 .noir{--bg:var(--black);--ink:#fff;--accent:#3dbb7c;color-scheme:dark}
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-snap-type:y proximity}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{font:400 17px/1.5 var(--text);color:var(--ink);background:var(--bg);overflow-x:clip;-webkit-font-smoothing:antialiased}
 img,video{display:block;max-width:100%;height:auto}
 a{color:inherit}
@@ -65,7 +65,7 @@ ul{list-style:none;padding:0}
 .drape.r{right:0;transform-origin:100% 0;background-image:url(img/curtain-r.webp)}
 
 /* Every section is one screen: content is sized from svh, min-height only lets very short windows grow */
-.hero,.intro,.cast,.lobby,.happy,.food,.plates,.room,.walls,.feed,.book,.final{height:100svh;min-height:100svh;scroll-snap-align:start;overflow:hidden}
+.hero,.intro,.cast,.lobby,.happy,.food,.plates,.room,.walls,.feed,.book,.final{height:100svh;min-height:100svh;overflow:hidden}
 
 /* ---------- hero ---------- */
 .hero{position:relative;background:var(--black);color:#fff;isolation:isolate}
@@ -336,7 +336,7 @@ ul{list-style:none;padding:0}
   .final-in>svg{width:36vw}
 }
 @media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto;scroll-snap-type:none}
+  html{scroll-behavior:auto}
   .reel{overflow-x:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .js .rv{clip-path:none}

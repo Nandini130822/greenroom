@@ -1,7 +1,7 @@
 /* Concepts 2 and 3: a doorway opens into the bar, and closes back to a doorway at the end */
 .two .nav{background:var(--bg);color:var(--ink);padding-block:10px}
 .two .nav .mark{opacity:1;color:var(--accent)}
-.film{--head:66px;--foot:clamp(50px,9svh,66px);position:relative;height:100svh;min-height:100svh;scroll-snap-align:start;overflow:hidden;background:var(--bg);color:var(--ink);isolation:isolate}
+.film{--head:66px;--foot:clamp(50px,9svh,66px);position:relative;height:100svh;min-height:100svh;overflow:hidden;background:var(--bg);color:var(--ink);isolation:isolate}
 .screen{position:absolute;inset:var(--head) var(--pad) var(--foot);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;clip-path:inset(0);transition:clip-path 1.9s cubic-bezier(.76,0,.18,1)}
 .screen video{width:100%;height:100%;min-height:0;object-fit:cover;object-position:50% 42%}
 .start .screen::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.3),rgba(0,0,0,.42) 60%,rgba(0,0,0,.6))}

@@ -4,7 +4,7 @@
 :root{--bg:#fff;--ink:#0a0a0a;--green:#0b6239;--accent:var(--green);--pad:clamp(20px,3.6vw,64px);--ease:cubic-bezier(.16,1,.3,1);--d:Display,"Bodoni MT",Didot,serif}
 .noir{--bg:#0a0a0a;--ink:#fff;--accent:#3dbb7c;color-scheme:dark}
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;scroll-snap-type:y proximity;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--ink);font:400 16px/1.45 Switzer,system-ui,sans-serif;overflow-x:clip}
 img,video,svg{display:block}ul{list-style:none;padding:0}a{color:inherit}button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:2px solid var(--accent);outline-offset:4px}
@@ -13,7 +13,7 @@ body>svg{position:absolute;width:0;height:0}
 h1,h2,.line p{font-family:var(--d);font-weight:400;letter-spacing:-.03em;text-wrap:balance}
 /* the hairlines thin out below poster size, so firm them up a little */
 .line p,.kitchen h2,.frame p,.book p,.menu a{-webkit-text-stroke:.012em currentColor}
-section{position:relative;height:100svh;overflow:hidden;scroll-snap-align:start;background:var(--bg)}
+section{position:relative;height:100svh;overflow:hidden;background:var(--bg)}
 
 .bar{position:fixed;z-index:20;inset:0 0 auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:16px var(--pad);color:#fff;transition:color .4s,transform .6s var(--ease)}
 .bar.ink{color:var(--ink)}.bar.ink .mark{color:var(--accent)}
@@ -177,6 +177,6 @@ section{position:relative;height:100svh;overflow:hidden;scroll-snap-align:start;
 }
 @media (max-height:480px) and (min-aspect-ratio:1/1){.kitchen>div{padding-top:60px}.kitchen li{padding:4px 0}}
 @media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto;scroll-snap-type:none}
+  html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
