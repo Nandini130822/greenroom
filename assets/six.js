@@ -119,6 +119,102 @@
   seen(deck, on => { onAir = on; if (!on) vid(front).pause(); else if (!still) vid(front).play().catch(() => {}); });
   stage();
 
+  /* one drag helper for the wheel and the book */
+  const drag = (el, { down, move, end }) => el.addEventListener('pointerdown', e => {
+    if (e.button || e.target.closest('.ar')) return;
+    let lx = e.clientX, lt = e.timeStamp, v = 0; const x0 = lx;
+    down();
+    const mv = m => { if (m.pointerId !== e.pointerId) return; v = (m.clientX - lx) / Math.max(1, m.timeStamp - lt); lx = m.clientX; lt = m.timeStamp; move(lx - x0); };
+    const up = m => { if (m.pointerId !== e.pointerId) return; removeEventListener('pointermove', mv); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); end(lx - x0, m.timeStamp - lt > 90 ? 0 : v, m); };
+    addEventListener('pointermove', mv); addEventListener('pointerup', up); addEventListener('pointercancel', up);
+  });
+  const mid = (v, a, b) => Math.max(a, Math.min(b, v));
+  /* runs fn every frame while the section is on screen */
+  const during = (el, fn) => { let on = false, was = 0; const f = t => { if (!on) return; fn(Math.min(40, t - was) / 16.7); was = t; requestAnimationFrame(f); }; new IntersectionObserver(es => { const now = es[es.length - 1].isIntersecting; if (now && !on) { on = true; was = performance.now(); requestAnimationFrame(f); } else on = now; }).observe(el); };
+
+  /* tonight's cast: the wheel */
+  {
+    const sec = document.querySelector('.cast'), ws = [...sec.querySelectorAll('.w')], N = ws.length, G = 360 / N, who = sec.querySelector('.who');
+    let a = 0, to = 0, from = 0, grab = false, cur = 0, tm;
+    const off = i => wrap(i * G + a + 180, 360) - 180;
+    const name = i => {
+      if (i === cur) return;
+      cur = i; who.classList.add('out'); clearTimeout(tm);
+      tm = setTimeout(() => { who.firstElementChild.textContent = ws[i].dataset.n; who.lastElementChild.textContent = ws[i].dataset.d; who.classList.remove('out'); }, 200);
+    };
+    const pick = i => { to = Math.round((a - off(i)) / G) * G; };
+    drag(sec, {
+      down: () => { grab = true; from = a; },
+      move: dx => { a = to = from + dx / (innerWidth * (innerWidth > innerHeight ? .28 : .6)) * G; },
+      end: (dx, v, e) => {
+        grab = false;
+        if (Math.abs(dx) < 6) { const i = ws.indexOf(e.target.closest && e.target.closest('.w')); to = Math.round(a / G) * G; if (i >= 0) pick(i); }
+        else to = Math.round((a + mid(v * 22, -G * 1.4, G * 1.4)) / G) * G;
+      }
+    });
+    ws.forEach((w, i) => { w.onclick = e => { if (!e.detail) pick(i); }; });
+    sec.querySelector('.pv').onclick = () => { to += G; };
+    sec.querySelector('.nx').onclick = () => { to -= G; };
+    let drawn = NaN;
+    const turn = dt => {
+      if (!grab) a = still ? to : a + (to - a) * (1 - Math.pow(.91, dt));
+      if (Math.abs(to - a) < .01) a = to;
+      if (a === drawn) return;
+      drawn = a;
+      ws.forEach((w, i) => {
+        const g = off(i), k = mid(1 - Math.abs(g) / G * .3, .7, 1);
+        w.style.setProperty('--g', g.toFixed(3) + 'deg'); w.style.setProperty('--k', k.toFixed(3));
+        w.style.zIndex = Math.round(k * 100); w.style.visibility = Math.abs(g) > 100 ? 'hidden' : '';
+      });
+      name(wrap(Math.round(-a / G), N));
+    };
+    turn(1); during(sec, turn);
+  }
+
+  /* the menu: a leaf follows the hand, then falls to whichever side is nearer */
+  {
+    const sec = document.querySelector('.script'), book = sec.querySelector('.tome'), leaves = [...book.querySelectorAll('.leaf')], pages = [...leaves.map(l => l.firstElementChild), book.querySelector('.base')], A = leaves.map(() => 0), T = leaves.map(() => 0);
+    const pv = sec.querySelector('.pv'), nx = sec.querySelector('.nx'), tall = () => innerWidth <= innerHeight;
+    let at = 0, hold = -1, used = false;
+    const place = () => {
+      at = mid(at, 0, leaves.length);
+      leaves.forEach((_, i) => { T[i] = i < at ? 1 : 0; });
+      book.style.setProperty('--shift', tall() || !at ? '-25%' : '0%');
+      pages.forEach((p, i) => p.setAttribute('aria-hidden', i !== at));
+      pv.disabled = !at; nx.disabled = at === leaves.length;
+    };
+    const step = d => { used = true; at += d; place(); };
+    pv.onclick = () => step(-1); nx.onclick = () => step(1);
+    book.onkeydown = e => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); };
+    drag(book, {
+      down: () => { hold = -2; },
+      move: dx => {
+        const w = book.offsetWidth * (tall() ? .5 : 1);
+        if (hold === -2 && Math.abs(dx) > 6) hold = dx < 0 ? (at < leaves.length ? at : -1) : at - 1;
+        if (hold >= 0) T[hold] = A[hold] = mid(hold === at ? -dx / w : 1 - dx / w, 0, 1);
+      },
+      end: (dx, v, e) => {
+        const b = book.getBoundingClientRect();
+        if (e.type === 'pointercancel') place();
+        else if (Math.abs(dx) < 7) step(e.clientX > (tall() ? innerWidth / 2 : b.left + b.width / 2) ? 1 : -1);
+        else if (Math.abs(dx) > b.width * .16 || Math.abs(v) > .45) step(dx < 0 ? 1 : -1); else place();
+        hold = -1;
+      }
+    });
+    const shown = leaves.map(() => NaN);
+    during(sec, dt => leaves.forEach((l, i) => {
+      if (hold !== i) A[i] = still || Math.abs(T[i] - A[i]) < .0005 ? T[i] : A[i] + (T[i] - A[i]) * (1 - Math.pow(.9, dt));
+      if (A[i] === shown[i]) return;
+      shown[i] = A[i];
+      l.style.setProperty('--a', A[i].toFixed(4)); l.style.setProperty('--sh2', Math.sin(A[i] * Math.PI).toFixed(3));
+      l.style.zIndex = A[i] > .5 ? 10 + i : 20 - i;
+    }));
+    /* the cover opens by itself the first time the book is in full view */
+    const io = new IntersectionObserver(es => { if (!es[es.length - 1].isIntersecting) return; io.disconnect(); setTimeout(() => { if (!used) step(1); }, 600); }, { threshold: .8 });
+    io.observe(sec);
+    addEventListener('resize', place); place();
+  }
+
   /* the room photo opens from a small window to the full screen as it scrolls in */
   const view = document.querySelector('.view'), frame = document.querySelector('.view .frame');
   if (still) return;

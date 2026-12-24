@@ -2,12 +2,12 @@
   const start = document.querySelector('.film.start'), end = document.querySelector('.film.end'), btn = document.querySelector('.pause');
   const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
   let paused = still;
-  const run = (el, on) => el.querySelectorAll('video').forEach(v => on && !paused ? v.play().catch(() => {}) : v.pause());
+  const run = (el, on) => el.querySelectorAll('video').forEach(v => on && !paused && v.offsetWidth ? v.play().catch(() => {}) : v.pause());
   const label = () => btn.textContent = paused ? 'Play film' : 'Pause film';
-  btn.onclick = () => { paused = !paused; run(start, true); label(); };
-  label();
+  if (btn) { btn.onclick = () => { paused = !paused; run(start, true); label(); }; label(); }
 
-  setTimeout(() => start.classList.add('open'), 700);
+  setTimeout(() => start.classList.add('open'), 60);
+  addEventListener('resize', () => { if (start.getBoundingClientRect().bottom > 0) run(start, true); });
   /* the ending arrives wide open, then closes back to a single doorway */
   if (end) end.classList.add('open');
   let wait;

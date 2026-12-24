@@ -50,7 +50,7 @@
   };
   const mouse = matchMedia('(hover:hover)').matches;
   names.forEach((b, i) => { b.onclick = () => deal(i); if (mouse) b.onmouseenter = () => deal(i); });
-  deal(2);
+  if (names.length) deal(2);
 
   /* the room: open one doorway at a time */
   const doors = $$('.doors button'), enter = n => doors.forEach((d, i) => d.setAttribute('aria-pressed', i === n));
