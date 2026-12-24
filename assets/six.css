@@ -192,6 +192,14 @@
 .turn .ar{color:var(--accent)}
 .ar:disabled{opacity:.25;cursor:default}
 
+/* buttons: one rounded family with the round arrow buttons */
+.two .btn,.lift .hint{border-radius:999px}
+.two .btn{padding-inline:28px;transition:background .3s,color .3s,box-shadow .4s var(--ease),transform .4s var(--ease)}
+.two .btn:hover{box-shadow:0 10px 24px -10px rgba(11,98,57,.75);transform:translateY(-2px)}
+.two .btn:active{transform:none;box-shadow:none}
+.two .nav .btn{padding-inline:24px}
+.lift .hint{padding-inline:24px}
+
 /* booking: the sentence on the left, the table it books on the right */
 .ask{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:clamp(24px,4vw,90px);padding:var(--top) var(--pad) clamp(20px,5svh,56px)}
 .ask form{padding:0;margin:0;max-width:none;justify-content:center;gap:clamp(26px,6svh,64px)}
