@@ -9,10 +9,10 @@
 
   setTimeout(() => start.classList.add('open'), 700);
   /* the ending arrives wide open, then closes back to a single doorway */
-  end.classList.add('open');
+  if (end) end.classList.add('open');
   let wait;
   new IntersectionObserver(([e]) => run(start, e.isIntersecting), { threshold: .1 }).observe(start);
-  new IntersectionObserver(([e]) => {
+  if (end) new IntersectionObserver(([e]) => {
     run(end, e.intersectionRatio > .1);
     clearTimeout(wait);
     if (e.intersectionRatio > .85) wait = setTimeout(() => end.classList.remove('open'), 600);

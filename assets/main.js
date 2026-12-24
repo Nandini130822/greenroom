@@ -78,6 +78,7 @@
   hv.onended = reset;
 
   /* ticket */
+  if (!$('#ticket')) return; /* card 6 books with a sentence instead, see six.js */
   const f = $('#ticket'), out = $('#guests'), when = $('.tk-when'), adm = $('.admit b'); let g = 2;
   const pad = n => String(n).padStart(2, '0'), iso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
   const now = new Date(); f.date.min = f.date.value = iso(now);

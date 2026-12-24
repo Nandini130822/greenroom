@@ -44,3 +44,49 @@
   .s5{--h:min(33svh,56vw);bottom:0}
   .s6{--h:min(21svh,38vw);right:var(--pad);top:calc(var(--top) + 5svh)}
 }
+
+/* light and dark switch: moon on the white page, sun on the black one */
+.nav .theme{flex:none;order:3;width:44px;height:44px;margin-left:12px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:none;color:inherit}
+.nav .theme svg{width:22px;height:22px;aspect-ratio:1;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:transform .5s var(--ease)}
+.theme:hover svg{transform:rotate(25deg)}
+.theme .sun,.noir .theme .moon{display:none!important}
+.noir .theme .sun{display:block!important}
+@media (max-width:767px){
+  .nav .theme{order:0;position:relative;z-index:2;margin-left:auto;margin-right:8px}
+  .nav .nav-toggle{order:1}
+}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.45s}
+
+/* card 4's opening shot, used here as a mid-page banner. It opens to the full screen on scroll: --o runs 0 to 1 (six.js) */
+.banner{position:relative;height:100svh;min-height:100svh;scroll-snap-align:start;overflow:hidden;background:var(--bg);color:#fff}
+.banner .frame{position:absolute;inset:0;clip-path:inset(calc((1 - var(--o,1))*22%) calc((1 - var(--o,1))*30%))}
+.banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(calc(1.12 - var(--o,1)*.12))}
+.banner .frame::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.12) 40%,rgba(0,0,0,.82))}
+.banner .say{position:absolute;z-index:1;inset:auto var(--pad) clamp(24px,7svh,76px);display:flex;flex-direction:column;align-items:center;gap:clamp(12px,2.8svh,30px);text-align:center}
+.banner h2{font-size:clamp(40px,min(6.6vw,13svh),140px);line-height:1.02}
+@media (max-aspect-ratio:1/1){.banner h2{font-size:clamp(38px,min(11.4vw,8.4svh),112px)}}
+
+/* the resting cast names stay readable on white and on black */
+.names button:not([aria-pressed=true],[aria-selected=true],.on,:hover){color:color-mix(in srgb,var(--ink) 62%,transparent)}
+
+/* booking as one sentence, from card 4 */
+.ask,.bye{height:100svh;min-height:100svh;scroll-snap-align:start;overflow:hidden;background:var(--bg);color:var(--ink)}
+.ask form{height:100%;display:flex;flex-direction:column;justify-content:center;gap:clamp(28px,7svh,76px);padding:70px var(--pad) 0;max-width:1700px;margin:auto}
+.ask p{font:400 clamp(30px,min(5.2vw,11svh),108px)/1.4 var(--big);letter-spacing:-.025em}
+.ask p span{white-space:nowrap}
+.ask select,.ask input{appearance:none;background:none;border:0;border-bottom:1.5px solid var(--accent);border-radius:0;color:var(--accent);padding:0 .06em;letter-spacing:inherit;line-height:1.15;height:1.25em;max-width:100%;field-sizing:content;cursor:pointer}
+.ask input{cursor:text}.ask input::placeholder{color:var(--accent);opacity:.8}
+.ask option{font:16px var(--text);color:#0a0a0a;background:#fff}
+.ask form>div{display:flex;align-items:center;gap:14px 24px;flex-wrap:wrap}
+.ask small{font-size:16px}
+
+/* footer, from card 4: the name as large as the screen allows */
+.bye{display:flex;flex-direction:column;padding:var(--top) var(--pad) 0}
+.bye svg{flex:1;min-height:0;width:100%;fill:var(--accent);margin-bottom:clamp(18px,4svh,44px)}
+.bye footer{display:flex;justify-content:space-between;gap:20px;padding-bottom:clamp(20px,4svh,40px);font-size:16px}
+.bye footer a{text-underline-offset:5px;text-decoration-thickness:1px}
+.bye footer p:last-child{align-self:end}
+@media (max-aspect-ratio:1/1){
+  .ask p{font-size:clamp(28px,min(8.4vw,6svh),76px);line-height:1.5}
+  .bye footer{flex-wrap:wrap;gap:16px 32px}
+}
