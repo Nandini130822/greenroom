@@ -7,7 +7,7 @@
 .start .screen::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.3),rgba(0,0,0,.42) 60%,rgba(0,0,0,.6))}
 .js .start:not(.open) .screen{clip-path:inset(12% 46.5% 0)}
 .title{position:absolute;inset:var(--head) var(--pad) var(--foot);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(18px,4.6svh,46px);text-align:center;color:#fff;padding:0 16px}
-.title h1{font:italic 500 clamp(46px,min(9.4vw,19svh),200px)/1 BodoniI,"Bodoni MT",Didot,serif;letter-spacing:-.035em}
+.title h1{font:400 clamp(44px,min(8.2vw,17svh),180px)/1.02 var(--big);letter-spacing:-.035em}
 .ln{display:block;overflow:hidden;padding:.06em .12em .2em;margin-bottom:-.2em}
 .ln>span{display:block;transition:transform 1.3s 1.05s var(--ease)}
 .ln+.ln>span{transition-delay:1.2s}
@@ -26,7 +26,7 @@
 .behind>div{width:66%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:clamp(16px,4svh,38px);padding-right:clamp(16px,2vw,36px)}
 .behind>div+div{margin-left:auto;padding:0 0 0 clamp(16px,2vw,36px)}
 .behind svg{width:100%;aspect-ratio:2950/1620;fill:var(--accent)}
-.behind p{font:400 clamp(30px,min(4vw,9svh),84px)/.92 var(--big);text-transform:uppercase}
+.behind p{font:400 clamp(25px,min(3vw,7svh),60px)/1.12 var(--big);letter-spacing:-.02em}
 .js .end:not(.open) .screen{clip-path:inset(0 33.4%)}
 
 @media (min-width:768px){
@@ -35,7 +35,7 @@
   .two .nav li:last-child{margin-left:auto}
 }
 @media (max-aspect-ratio:1/1){
-  .title h1{font-size:clamp(46px,min(13.4vw,10svh),130px)}
+  .title h1{font-size:clamp(42px,min(12vw,9svh),112px)}
   .behind{grid-template-columns:1fr;grid-template-rows:33% 33%;align-content:space-between}
   .behind>div,.behind>div+div{width:100%;margin:0;padding:0;align-items:center;text-align:center;gap:clamp(12px,2.4svh,28px)}
   .behind svg{width:min(60vw,38svh)}
@@ -48,7 +48,7 @@
   .start{--foot:64px}
   .start .edge p+p{display:none}
   .title{padding:0}
-  .title h1{font-size:min(12.9vw,11svh);white-space:nowrap}
+  .title h1{font-size:min(12vw,10svh);white-space:nowrap}
   .clock span{display:none}
   .js .start:not(.open) .screen{clip-path:inset(18% 36% 0)}
   .end .edge{grid-template-columns:1fr;align-content:center;justify-items:center;gap:0;font-size:15px}
