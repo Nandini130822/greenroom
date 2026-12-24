@@ -31,7 +31,8 @@
 .plane img{width:100%;height:100%;object-fit:cover;pointer-events:none;transition:transform 1.2s var(--ease)}
 .plane:not(.held) button:hover img{transform:scale(1.04)}
 .plane button:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
-.frames-in{position:absolute;left:0;bottom:0;background:var(--bg);padding:clamp(18px,3.4svh,36px) clamp(24px,3vw,54px) var(--bot) var(--pad);pointer-events:none}
+.frames::after{content:"";position:absolute;inset:auto 0 0;height:52svh;background:linear-gradient(transparent,rgba(0,0,0,.5) 48%,rgba(0,0,0,.86));pointer-events:none}
+.frames-in{position:absolute;z-index:1;left:0;right:0;bottom:0;padding:0 var(--pad) var(--bot);color:#fff;pointer-events:none}
 .frames h2{font-size:clamp(32px,min(4.4vw,9svh),96px);line-height:1.04}
 .frames-in p{margin-top:.5em;font-size:clamp(16px,min(1.35vw,2.8svh),21px);line-height:1.4}
 .big{position:fixed;inset:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;border:0;padding:clamp(56px,8svh,80px) var(--pad) clamp(16px,3svh,30px);background:var(--bg);color:var(--ink)}
