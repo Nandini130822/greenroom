@@ -9,7 +9,9 @@
   let last = 0;
   const tint = () => {
     const over = s => { const b = s.getBoundingClientRect(); return b.top < 40 && b.bottom > 40; };
-    bar.classList.toggle('ink', menu.classList.contains('open') || !(over($('.hero')) || over(room)));
+    const open = menu.classList.contains('open'), dish = over($('.kitchen')), tall = innerWidth <= innerHeight;
+    bar.classList.toggle('ink', open || !(over($('.hero')) || over(room) || (dish && tall)));
+    bar.classList.toggle('half', !open && dish && !tall);
   };
   mb.onclick = () => setMenu(!menu.classList.contains('open'));
   menu.onclick = $('.res').onclick = e => { if (e.target.closest('a')) setMenu(false); };
@@ -30,13 +32,15 @@
   addEventListener('scroll', queue, { passive: true }); addEventListener('resize', queue); paint();
 
   /* cocktails, one at a time */
-  const pics = $$('.pic img'), made = $$('.made li'), names = $$('.pour h2, .pic b'); let n = 0;
+  const pics = $$('.pic img'), made = $$('.made li'), picks = $$('.picks button'), names = $$('.pour h2, .pic b'); let n = 0;
   const pour = i => {
     n = (i + pics.length) % pics.length;
     pics.forEach((p, k) => { p.loading = 'eager'; p.classList.toggle('on', k === n); });
     made.forEach((m, k) => m.classList.toggle('on', k === n));
+    picks.forEach((b, k) => b.setAttribute('aria-pressed', k === n));
     names.forEach(e => { e.textContent = made[n].dataset.n; e.classList.toggle('long', e.textContent.length > 14); });
   };
+  picks.forEach((b, k) => b.onclick = () => pour(k));
   $('.prev').onclick = () => pour(n - 1); $('.next').onclick = () => pour(n + 1); pour(0);
 
   /* happy hour button: plays once, then waits at the first frame */
