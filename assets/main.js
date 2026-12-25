@@ -65,9 +65,9 @@
   wall.addEventListener('dragstart', e => e.preventDefault());
 
   /* happy hour button */
-  const lift = $('.lift'), hv = $('video', lift), happy = $('.happy');
+  const lift = $('.lift'), hv = lift && $('video', lift), happy = $('.happy');
   let lit;
-  lift.onclick = () => {
+  if (lift) lift.onclick = () => {
     if (lift.classList.contains('playing')) return;
     lift.classList.add('playing'); hv.currentTime = 0;
     hv.play().catch(() => reset());
@@ -75,7 +75,7 @@
   };
   /* when the clip ends, go back to the opening frame and wait for the next press */
   const reset = () => { clearTimeout(lit); hv.pause(); hv.currentTime = 0; lift.classList.remove('playing'); happy.classList.remove('on'); };
-  hv.onended = reset;
+  if (lift) hv.onended = reset;
 
   /* ticket */
   if (!$('#ticket')) return; /* card 6 books with a sentence instead, see six.js */
