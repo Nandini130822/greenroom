@@ -16,7 +16,7 @@
 <link rel="preload" as="image" href="assets/video/film-2.jpg" fetchpriority="high">
 <link rel="stylesheet" href="assets/style.css?v=14">
 <link rel="stylesheet" href="assets/film.css?v=14">
-<link rel="stylesheet" href="assets/six.css?v=23">
+<link rel="stylesheet" href="assets/six.css?v=28">
 <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('greenroom-theme')==='dark')document.documentElement.classList.add('noir')}catch(e){}</script>
 </head>
 <body class="two">
@@ -38,7 +38,7 @@
   <div class="screen"><video muted loop playsinline preload="none" width="720" height="1280" poster="assets/video/film-1.jpg" aria-label="A bartender lifting a bottle behind the bar"><source src="assets/video/film-1.mp4?v=2" type="video/mp4"></video><video muted loop playsinline preload="none" width="720" height="1280" poster="assets/video/film-2.jpg" aria-label="A bartender stirring a drink over ice"><source src="assets/video/film-2.mp4?v=2" type="video/mp4"></video><video muted loop playsinline preload="none" width="720" height="1280" poster="assets/video/film-3.jpg" aria-label="A red cocktail being poured and picked up"><source src="assets/video/film-3.mp4?v=2" type="video/mp4"></video></div>
   <div class="title"><h1><span class="sr">The Green Room. </span><span class="ln"><span>Step off stage,</span></span> <span class="ln"><span>step in here.</span></span></h1>
   <a class="round" href="#reserve">Book a table<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></a></div>
-  <div class="edge"><p class="clock">Two for one, 1 to 7 pm</p><p>M Block, second floor, GK&#8209;2</p></div>
+  <div class="edge"><p class="clock">Two for one, Mon to Fri, 1 to 7 pm</p><p>M Block, second floor, GK&#8209;2</p></div>
 </section>
 
 <section class="view" id="room"><div class="frame"><img src="assets/img/room.webp" width="1960" height="2600" alt="The dining room: green walls, velvet chairs and brass lamps" loading="lazy"><h2>You’ll stay longer than you planned</h2><p>Green walls, velvet chairs, and the lamps turned low.</p></div></section>
@@ -55,16 +55,160 @@
 
 <section class="banner"><div class="frame"><img src="assets/img/hero-shake.webp" width="1200" height="1500" alt="A Green Room bartender shaking a cocktail behind the bar" loading="lazy"><div class="say"><h2>The night starts<br>backstage</h2><a class="round" href="#reserve">Book a table<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a></div></div></section>
 
-<section class="cast" id="cast"><div class="ring"><button type="button" class="w" data-n="The Showstopper" data-d="Doesn’t try too hard, yet the whole table ends up talking about them." aria-label="The Showstopper"><img src="assets/img/cast-showstopper.webp" width="1300" height="1300" alt="" loading="lazy" draggable="false"></button><button type="button" class="w" data-n="The Host" data-d="The nonchalant friend. Orders for the table, keeps everyone fed." aria-label="The Host"><img src="assets/img/cast-host.webp" width="1300" height="1300" alt="" loading="lazy" draggable="false"></button><button type="button" class="w" data-n="The Outlier" data-d="Doesn’t like following plans." aria-label="The Outlier"><img src="assets/img/cast-outlier.webp" width="1300" height="1300" alt="" loading="lazy" draggable="false"></button><button type="button" class="w" data-n="The Instigator" data-d="Says “trust me guys” before everything." aria-label="The Instigator"><img src="assets/img/cast-instigator.webp" width="1300" height="1300" alt="" loading="lazy" draggable="false"></button><button type="button" class="w" data-n="The Collector" data-d="Keeps tiny souvenirs. Will keep the photo to remember." aria-label="The Collector"><img src="assets/img/cast-collector.webp" width="1300" height="1300" alt="" loading="lazy" draggable="false"></button><button type="button" class="w" data-n="The Showstopper" data-d="Doesn’t try too hard, yet the whole table ends up talking about them." aria-hidden="true" tabindex="-1"><img src="assets/img/cast-showstopper.webp" width="1300" height="1300" alt="" loading="lazy" draggable="false"></button><button type="button" class="w" data-n="The Host" data-d="The nonchalant friend. Orders for the table, keeps everyone fed." aria-hidden="true" tabindex="-1"><img src="assets/img/cast-host.webp" width="1300" height="1300" alt="" loading="lazy" draggable="false"></button><button type="button" class="w" data-n="The Outlier" data-d="Doesn’t like following plans." aria-hidden="true" tabindex="-1"><img src="assets/img/cast-outlier.webp" width="1300" height="1300" alt="" loading="lazy" draggable="false"></button><button type="button" class="w" data-n="The Instigator" data-d="Says “trust me guys” before everything." aria-hidden="true" tabindex="-1"><img src="assets/img/cast-instigator.webp" width="1300" height="1300" alt="" loading="lazy" draggable="false"></button><button type="button" class="w" data-n="The Collector" data-d="Keeps tiny souvenirs. Will keep the photo to remember." aria-hidden="true" tabindex="-1"><img src="assets/img/cast-collector.webp" width="1300" height="1300" alt="" loading="lazy" draggable="false"></button></div>
-<div class="about"><h2>Tonight’s cast</h2><div class="who" aria-live="polite"><h3>The Showstopper</h3><p>Doesn’t try too hard, yet the whole table ends up talking about them.</p></div><div class="turn"><button class="ar pv" type="button" aria-label="Previous cocktail"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button><button class="ar nx" type="button" aria-label="Next cocktail"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button></div></div></section>
+<section class="gcast" id="cast" aria-label="Tonight’s cast">
+  <style>
+    .gcast{--s:min(48svh,31vw);--r:calc(var(--s)*2.12);--gt:clamp(48px,8svh,84px);--cream:#f0ebd8;--brass:#dcc48a;--ez:cubic-bezier(.22,.8,.2,1);position:relative;height:max(100svh,560px);margin-block:var(--air);overflow:hidden;isolation:isolate;color:var(--cream);background:radial-gradient(75% 85% at 50% 24%,#17603f,#0a3a25 52%,#052317)}
+    .gcast *{box-sizing:border-box;margin:0}
+    .gcast button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+    .gcast .g-ring{position:absolute;inset:0;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+    .gcast .g-ring:active{cursor:grabbing}
+    .gcast .g-w{position:absolute;left:50%;top:var(--gt);width:var(--s);height:var(--s);margin-left:calc(var(--s)/-2);transform-origin:50% calc(var(--s)/2 + var(--r));will-change:transform}
+    .gcast .g-f{position:absolute;inset:0;transform:scale(var(--k));padding:7.5%;background:#f4efdf;border:clamp(7px,.72vw,12px) solid;border-color:#e2c886 #b08a42 #8c692c #cda95e;box-shadow:inset 0 0 0 1px #6b4f1f,inset 0 3px 9px #0005,0 34px 50px -16px #000a,0 6px 12px #0006}
+    .gcast .g-f img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;box-shadow:0 0 0 1px #b9ae8c;pointer-events:none;-webkit-user-drag:none}
+    .gcast .g-v{position:absolute;inset:0;background:#04190f;opacity:calc((1 - var(--f))*.5);pointer-events:none}
+    .gcast .g-w:focus-visible{outline:none}
+    .gcast .g-w:focus-visible .g-f{outline:2px solid var(--cream);outline-offset:5px}
+    .gcast .g-lamp{position:absolute;left:50%;top:calc(var(--gt) - 24px);width:calc(var(--s)*.42);height:11px;transform:translateX(-50%);border-radius:9px;background:linear-gradient(#f0d99c,#a37c36 60%,#6d4f1e);box-shadow:0 5px 12px #0008;z-index:3;pointer-events:none}
+    .gcast .g-lamp:after{content:"";position:absolute;left:50%;top:9px;width:calc(var(--s)*1.15);height:calc(var(--s)*.8);transform:translateX(-50%);background:conic-gradient(from 180deg at 50% -22%,#ffe9ad59,transparent 40deg 320deg,#ffe9ad59);-webkit-mask:linear-gradient(#000,transparent);mask:linear-gradient(#000,transparent);mix-blend-mode:soft-light}
+    .gcast .g-about{position:absolute;left:50%;top:calc(var(--gt) + var(--s) + clamp(26px,4.4svh,46px));transform:translateX(-50%);width:min(calc(var(--r)*1.35),88vw);text-align:center;pointer-events:none}
+    .gcast h2{font:500 clamp(16px,1.2vw,19px)/1.5 Switzer,"Helvetica Neue",Arial,sans-serif;letter-spacing:0;color:var(--brass)}
+    .gcast h3{height:1.16em;margin-top:4px;overflow:hidden;font:400 clamp(40px,4.7vw,80px)/1.16 "Gilda Display",Marcellus,Optima,serif;letter-spacing:-.035em;white-space:nowrap;color:inherit}
+    .gcast h3 span{display:inline-block;animation:g-rise .85s var(--ez) both;animation-delay:calc(var(--i)*22ms)}
+    .gcast .g-line{margin:8px auto 0;max-width:36ch;min-height:2.8em;font-size:clamp(17px,1.3vw,21px);line-height:1.4;text-wrap:balance;color:inherit;animation:g-fade .8s .15s both}
+    .gcast .g-turn{position:absolute;inset:auto 0 clamp(18px,3.4svh,34px);display:flex;justify-content:center;gap:10px;pointer-events:none}
+    .gcast .g-turn button{pointer-events:auto;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;border:1px solid #f0ebd847;transition:background .35s,color .35s,border-color .35s}
+    .gcast .g-turn button:hover{background:var(--brass);border-color:var(--brass);color:#052317}
+    .gcast .g-turn button:focus-visible{outline:2px solid var(--cream);outline-offset:3px}
+    .gcast .g-turn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.4}
+    .gcast .g-prev svg{transform:scaleX(-1)}
+    @keyframes g-rise{from{transform:translateY(110%)}}
+    @keyframes g-fade{from{opacity:0}}
+    @media(max-width:820px),(max-aspect-ratio:1/1){
+      .gcast{--s:min(74vw,38svh);--r:calc(var(--s)*1.7);height:min(100svh,calc(var(--gt) + var(--s) + 280px))}
+      .gcast .g-about{width:88vw}
+      .gcast h3{font-size:clamp(38px,11.6vw,54px)}
+    }
+    @media(max-height:540px) and (min-aspect-ratio:1/1){.gcast{--s:190px;--r:403px;height:500px}.gcast h3{font-size:42px}}
+    @media(prefers-reduced-motion:reduce){.gcast *{animation:none!important;transition:none!important}}
+  </style>
+
+  <span class="g-lamp"></span>
+  <div class="g-ring"></div>
+  <div class="g-about"><h2>Tonight’s cast</h2><div class="g-who" aria-live="polite"></div></div>
+  <div class="g-turn">
+    <button type="button" class="g-prev" aria-label="Previous cocktail"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button>
+    <button type="button" class="g-next" aria-label="Next cocktail"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button>
+  </div>
+
+  <script>
+  (() => {
+    // Change a drink here: photo, name, line
+    const CAST = [
+      ['assets/img/cast-showstopper.webp', 'The Showstopper', 'Doesn’t try too hard, yet the whole table ends up talking about them.'],
+      ['assets/img/cast-host.webp', 'The Host', 'The nonchalant friend. Orders for the table, keeps everyone fed.'],
+      ['assets/img/cast-outlier.webp', 'The Outlier', 'Doesn’t like following plans.'],
+      ['assets/img/cast-instigator.webp', 'The Instigator', 'Says “trust me guys” before everything.'],
+      ['assets/img/cast-collector.webp', 'The Collector', 'Keeps tiny souvenirs. Will keep the photo to remember.'],
+    ];
+    const box = document.currentScript.closest('.gcast');
+    const ring = box.querySelector('.g-ring'), who = box.querySelector('.g-who');
+    const N = CAST.length, ALL = N * 2, STEP = 360 / ALL; // every drink hangs twice, so the wheel never ends
+    const mod = (a, n) => ((a % n) + n) % n;
+    const near = (i, p) => mod(i - p + N, ALL) - N; // shortest way round, in steps
+    const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+    ring.innerHTML = Array.from({ length: ALL }, (_, i) => {
+      const [src, name] = CAST[i % N];
+      return `<button type="button" class="g-w" ${i < N ? `aria-label="${name}"` : 'aria-hidden="true" tabindex="-1"'}><span class="g-f"><img src="${src}" width="1300" height="1300" alt="" loading="lazy" draggable="false"><span class="g-v"></span></span></button>`;
+    }).join('');
+    const cards = [...ring.children];
+    let pos = 0, goal = 0, vel = 0, raf = 0, last = 0, shown = -1, drag = null, moved = 0;
+
+    function tell(i) {
+      if (i === shown) return;
+      shown = i;
+      const [, name, line] = CAST[i];
+      who.innerHTML = `<h3 aria-label="${name}">${[...name].map((l, j) => `<span aria-hidden="true" style="--i:${j}">${l === ' ' ? '&nbsp;' : l}</span>`).join('')}</h3><p class="g-line">${line}</p>`;
+    }
+    function draw() {
+      cards.forEach((c, i) => {
+        const d = near(i, pos), a = Math.abs(d), f = a < 1 ? (1 + Math.cos(Math.PI * a)) / 2 : 0;
+        c.style.transform = `rotate(${d * STEP}deg)`;
+        c.style.setProperty('--f', f.toFixed(3));
+        c.style.setProperty('--k', (0.7 + 0.3 * f).toFixed(4));
+        c.style.zIndex = a < 0.5 ? 2 : 1;
+        c.style.visibility = a > 3 ? 'hidden' : '';
+      });
+      tell(mod(Math.round(pos), N));
+    }
+    // A soft, slightly heavy spring, so the wheel feels weighted
+    function run(t) {
+      const dt = Math.min(0.032, (t - last) / 1000 || 0.016);
+      last = t;
+      if (!drag) {
+        vel += ((goal - pos) * 46 - vel * 12.2) * dt;
+        pos += vel * dt;
+        if (Math.abs(goal - pos) < 0.0005 && Math.abs(vel) < 0.002) { pos = goal; vel = 0; raf = 0; draw(); return; }
+      }
+      draw();
+      raf = requestAnimationFrame(run);
+    }
+    function wake() {
+      if (calm) { if (!drag) pos = goal; draw(); return; }
+      if (!raf) { last = performance.now(); raf = requestAnimationFrame(run); }
+    }
+    const go = (d) => { goal = Math.round(goal) + d; wake(); };
+
+    box.querySelector('.g-prev').onclick = () => go(-1);
+    box.querySelector('.g-next').onclick = () => go(1);
+    box.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); });
+    cards.forEach((c, i) => { c.onclick = () => { if (moved < 6) go(near(i, Math.round(goal))); }; });
+
+    ring.addEventListener('pointerdown', (e) => {
+      if (e.button) return;
+      moved = 0;
+      drag = { x: e.clientX, p: pos, v: 0, lx: e.clientX, lt: e.timeStamp, unit: cards[0].offsetWidth * 1.35 };
+    });
+    addEventListener('pointermove', (e) => {
+      if (!drag) return;
+      const x = e.clientX - drag.x;
+      moved = Math.max(moved, Math.abs(x));
+      if (moved < 5) return;
+      drag.v = (-(e.clientX - drag.lx) / Math.max(1, e.timeStamp - drag.lt)) * 1000 / drag.unit;
+      drag.lx = e.clientX; drag.lt = e.timeStamp;
+      pos = drag.p - x / drag.unit;
+      wake();
+    });
+    const drop = () => {
+      if (!drag) return;
+      const v = drag.v, from = Math.round(drag.p), by = pos - drag.p;
+      drag = null;
+      if (moved < 5) return;
+      vel = Math.max(-5, Math.min(5, v));
+      goal = Math.round(pos + vel * 0.1);
+      if (goal === from && Math.abs(by) > 0.12) goal += Math.sign(by); // a short swipe still turns one
+      wake();
+    };
+    addEventListener('pointerup', drop);
+    addEventListener('pointercancel', drop);
+    draw();
+  })();
+  </script>
+</section>
 
 <section class="lobby" id="cocktails">
   <div class="lobby-head"><h2>Now pouring</h2><p>Titles you know, recipes you don’t.</p></div>
   <div class="wall" tabindex="0" role="region" aria-label="House cocktails, shown as film posters"><article class="poster pulp"><img src="assets/img/p-pulp.webp" width="1200" height="1875" alt="Amber cocktail with three olives on green velvet" loading="lazy"><h3 aria-label="Pulp Fiction"><span>Pulp</span><span>Fiction</span></h3></article><article class="poster casa"><img src="assets/img/p-casa.webp" width="1000" height="1707" alt="Coral sparkling cocktail in a flute with a flower" loading="lazy"><h3 aria-label="Casablanca"><span>Casa</span><span>blanca</span></h3></article><article class="poster girl"><img src="assets/img/p-girl.webp" width="1130" height="1728" alt="Golden cocktail in a ribbed glass against a slice of citrus" loading="lazy"><h3 aria-label="My Girl">My<br>Girl</h3></article><article class="poster kane"><img src="assets/img/p-kane.webp" width="1200" height="1632" alt="Coupe glass mid-splash" loading="lazy"><h3 aria-label="Citizen Kane"><span>Citizen</span><span>Kane</span></h3></article><article class="poster affair"><img src="assets/img/p-affair.webp" width="1200" height="1801" alt="Foam-topped cocktail with a slice of mango" loading="lazy"><h3 aria-label="An Affair to Remember"><span>An Affair</span><span>to</span><span>Remember</span></h3></article></div>
 </section>
 
-<section class="script" id="menu"><h2 class="sr">The menu</h2><div class="tome" tabindex="0" role="group" aria-label="The menu as a book. Use the arrow keys to turn pages"><div class="base"><div class="pg"><img class="side" src="assets/img/menu-4.webp?v=3" width="900" height="1125" alt="" draggable="false" loading="lazy"><h3>Second act</h3><p>Pasta and risotto, for the table</p><ul><li><b>TGR Special Baked Mac &amp; Tease</b><em>₹645</em><span>Creamy tomato sauce, baked golden</span></li><li><b>Penne Shroom-jang</b><em>₹695</em><span>Gochujang, mushrooms, crispy garlic</span></li><li><b>Zucchini Spaghetti, Pesto &amp; Almond</b><em>₹695</em><span>Basil pesto, pimento slivers, tossed almonds</span></li><li><b>Cacio e Pepe Penne</b><em>₹695 / ₹745</em><span>With truffle mushrooms or chicken</span></li><li><b>Spaghetti Lamb Ragu</b><em>₹745</em><span>Slow-cooked lamb, parmesan, pesto</span></li><li><b>Wild Mushroom Risotto</b><em>₹745</em><span>Truffle, parmesan cream, arugula</span></li><li><b>Chimichurri Chicken Risotto</b><em>₹795</em><span>Parmesan cream, chilli oil, arugula</span></li></ul></div></div>
-<div class="leaf"><div class="f cover"><svg aria-hidden="true"><use href="#logo"/></svg><span>The menu</span></div><div class="b"><img src="assets/img/menu-1.webp?v=3" width="900" height="1125" alt="" draggable="false" loading="lazy"></div></div><div class="leaf"><div class="f"><div class="pg"><img class="side" src="assets/img/menu-1.webp?v=3" width="900" height="1125" alt="" draggable="false" loading="lazy"><h3>Tonight’s cast</h3><p>Our favourite people, as cocktails</p><ul><li><b>The Showstopper</b><span>Doesn’t try too hard, yet the whole table ends up talking about them.</span></li><li><b>The Host</b><span>The nonchalant friend. Orders for the table, keeps everyone fed.</span></li><li><b>The Outlier</b><span>Doesn’t like following plans. Patrón Reposado, yogurt, mango, citric acid, pink salt</span></li><li><b>The Instigator</b><span>Says “trust me guys” before everything.</span></li><li><b>The Collector</b><span>Keeps tiny souvenirs. Will keep the photo to remember.</span></li></ul></div></div><div class="b"><img src="assets/img/menu-2.webp?v=3" width="900" height="1125" alt="" draggable="false" loading="lazy"></div></div><div class="leaf"><div class="f"><div class="pg"><img class="side" src="assets/img/menu-2.webp?v=3" width="900" height="1125" alt="" draggable="false" loading="lazy"><h3>Now pouring</h3><p>The classics, recast</p><ul><li><b>Pulp Fiction</b><span>Aperol, gin, Martini Bianco, olive brine, jalapeño brine, orange bitters</span></li><li><b>Casablanca</b><span>Vodka, rose liqueur, peach, cumin, lime, Prosecco</span></li><li><b>My Girl</b><span>Gin, ice cream, caramel, acid, saffron</span></li><li><b>Citizen Kane</b><span>Best watched with the lights down</span></li><li><b>An Affair to Remember</b><span>White rum, poha, mango, yogurt, citric acid</span></li></ul></div></div><div class="b"><img src="assets/img/menu-3.webp?v=3" width="900" height="1125" alt="" draggable="false" loading="lazy"></div></div><div class="leaf"><div class="f"><div class="pg"><img class="side" src="assets/img/menu-3.webp?v=3" width="900" height="1125" alt="" draggable="false" loading="lazy"><h3>Until seven</h3><p>Two for one from 1 pm, ₹995 plus taxes</p><ul><li><b>Gone with the Whiskey</b><span>Bourbon, maple, orange, lime, ginger</span></li><li><b>Clove in the Spotlight</b><span>Gin, kaffir lime, clove, gomme</span></li><li><b>A Passage to India</b><span>Gin, coconut shrub, onion seed, curry leaf</span></li><li><b>The Sound of Music</b><span>Scotch, berries, mint, lemon, grapefruit ale</span></li><li><b>LA Confidential</b><span>Tequila, triple citrus, mango, coffee</span></li><li><b>The Green Mile</b><span>Tequila, matcha, yuzu, lime, jalapeño</span></li></ul></div></div><div class="b"><img src="assets/img/menu-4.webp?v=3" width="900" height="1125" alt="" draggable="false" loading="lazy"></div></div></div><button class="ar pv" type="button" aria-label="Previous page"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button><button class="ar nx" type="button" aria-label="Next page"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button></section>
+<section class="happy" id="happy-hour">
+  <button class="lift" type="button" aria-label="Ring the happy hour bell to play the clip"><video muted playsinline preload="metadata" poster="assets/img/hh.webp" width="720" height="1280"><source src="assets/video/happyhour.mp4" type="video/mp4"></video><span class="hint">Ring the bell</span></button>
+  <div class="desk"><div class="mouth"></div>
+    <div class="wait"><h2>Happy hour</h2><p class="deal">Two cocktails for the price of one.</p><p>Monday to Friday, 1 to 7 pm</p></div>
+    <div class="roll"><div class="slip"><b class="hd">Happy hour</b><p>Monday to Friday, 1 to 7 pm</p>
+      <dl><div><dt>One cocktail</dt><dd>₹995</dd></div><div><dt>Second cocktail</dt><dd>₹0</dd></div><div class="pay"><dt>You pay</dt><dd>₹995</dd></div></dl>
+      <p>Plus taxes. Pick from:</p><ul class="pours"><li><b>Gone with the Whiskey</b></li><li><b>Clove in the Spotlight</b></li><li><b>A Passage to India</b></li><li><b>The Sound of Music</b></li><li><b>LA Confidential</b></li><li><b>The Green Mile</b></li></ul></div></div></div>
+</section>
 
 <section class="plates" id="food" aria-label="From the kitchen">
     <div><video class="loop" muted loop playsinline preload="none" width="720" height="1280" poster="assets/video/k-pasta.jpg" aria-label="Parmesan falling over a bowl of pasta, then more plates from the kitchen"><source src="assets/video/k-pasta.mp4" type="video/mp4"></video></div>
@@ -74,12 +218,8 @@
     <div><video class="loop" muted loop playsinline preload="none" width="720" height="1280" poster="assets/video/k-fish.jpg" aria-label="Lime squeezed over a plate of fried fish"><source src="assets/video/k-fish.mp4" type="video/mp4"></video></div>
 </section>
 
-<section class="happy" id="happy-hour">
-  <h2><span>Two for one</span> <span>until seven</span></h2>
-  <button class="lift" type="button" aria-label="Press the happy hour button to play the clip"><video muted playsinline preload="metadata" poster="assets/img/hh.webp" width="720" height="1280"><source src="assets/video/happyhour.mp4" type="video/mp4"></video><span class="hint">Press the button</span></button>
-  <p class="p1">From 1 to 7 pm, two cocktails for the price of one.</p><ul class="pours u1"><li><b>Gone with the Whiskey</b></li><li><b>Clove in the Spotlight</b></li><li><b>A Passage to India</b></li></ul>
-  <p class="p2">All six are ₹995, plus&nbsp;taxes.</p><ul class="pours u2"><li><b>The Sound of Music</b></li><li><b>LA Confidential</b></li><li><b>The Green Mile</b></li></ul>
-</section>
+<section class="script" id="menu"><h2 class="sr">The menu</h2><div class="tome" tabindex="0" role="group" aria-label="The menu as a book. Use the arrow keys to turn pages"><div class="base"><div class="pg"><img class="side" src="assets/img/menu-4.webp?v=3" width="900" height="1125" alt="" draggable="false" loading="lazy"><h3>Second act</h3><p>Pasta and risotto, for the table</p><ul><li><b>TGR Special Baked Mac &amp; Tease</b><em>₹645</em><span>Creamy tomato sauce, baked golden</span></li><li><b>Penne Shroom-jang</b><em>₹695</em><span>Gochujang, mushrooms, crispy garlic</span></li><li><b>Zucchini Spaghetti, Pesto &amp; Almond</b><em>₹695</em><span>Basil pesto, pimento slivers, tossed almonds</span></li><li><b>Cacio e Pepe Penne</b><em>₹695 / ₹745</em><span>With truffle mushrooms or chicken</span></li><li><b>Spaghetti Lamb Ragu</b><em>₹745</em><span>Slow-cooked lamb, parmesan, pesto</span></li><li><b>Wild Mushroom Risotto</b><em>₹745</em><span>Truffle, parmesan cream, arugula</span></li><li><b>Chimichurri Chicken Risotto</b><em>₹795</em><span>Parmesan cream, chilli oil, arugula</span></li></ul></div></div>
+<div class="leaf"><div class="f cover"><svg aria-hidden="true"><use href="#logo"/></svg><span>The menu</span></div><div class="b"><img src="assets/img/menu-1.webp?v=3" width="900" height="1125" alt="" draggable="false" loading="lazy"></div></div><div class="leaf"><div class="f"><div class="pg"><img class="side" src="assets/img/menu-1.webp?v=3" width="900" height="1125" alt="" draggable="false" loading="lazy"><h3>Tonight’s cast</h3><p>Our favourite people, as cocktails</p><ul><li><b>The Showstopper</b><span>Doesn’t try too hard, yet the whole table ends up talking about them.</span></li><li><b>The Host</b><span>The nonchalant friend. Orders for the table, keeps everyone fed.</span></li><li><b>The Outlier</b><span>Doesn’t like following plans. Patrón Reposado, yogurt, mango, citric acid, pink salt</span></li><li><b>The Instigator</b><span>Says “trust me guys” before everything.</span></li><li><b>The Collector</b><span>Keeps tiny souvenirs. Will keep the photo to remember.</span></li></ul></div></div><div class="b"><img src="assets/img/menu-2.webp?v=3" width="900" height="1125" alt="" draggable="false" loading="lazy"></div></div><div class="leaf"><div class="f"><div class="pg"><img class="side" src="assets/img/menu-2.webp?v=3" width="900" height="1125" alt="" draggable="false" loading="lazy"><h3>Now pouring</h3><p>The classics, recast</p><ul><li><b>Pulp Fiction</b><span>Aperol, gin, Martini Bianco, olive brine, jalapeño brine, orange bitters</span></li><li><b>Casablanca</b><span>Vodka, rose liqueur, peach, cumin, lime, Prosecco</span></li><li><b>My Girl</b><span>Gin, ice cream, caramel, acid, saffron</span></li><li><b>Citizen Kane</b><span>Best watched with the lights down</span></li><li><b>An Affair to Remember</b><span>White rum, poha, mango, yogurt, citric acid</span></li></ul></div></div><div class="b"><img src="assets/img/menu-3.webp?v=3" width="900" height="1125" alt="" draggable="false" loading="lazy"></div></div><div class="leaf"><div class="f"><div class="pg"><img class="side" src="assets/img/menu-3.webp?v=3" width="900" height="1125" alt="" draggable="false" loading="lazy"><h3>Until seven</h3><p>Two for one from 1 pm, ₹995 plus taxes</p><ul><li><b>Gone with the Whiskey</b><span>Bourbon, maple, orange, lime, ginger</span></li><li><b>Clove in the Spotlight</b><span>Gin, kaffir lime, clove, gomme</span></li><li><b>A Passage to India</b><span>Gin, coconut shrub, onion seed, curry leaf</span></li><li><b>The Sound of Music</b><span>Scotch, berries, mint, lemon, grapefruit ale</span></li><li><b>LA Confidential</b><span>Tequila, triple citrus, mango, coffee</span></li><li><b>The Green Mile</b><span>Tequila, matcha, yuzu, lime, jalapeño</span></li></ul></div></div><div class="b"><img src="assets/img/menu-4.webp?v=3" width="900" height="1125" alt="" draggable="false" loading="lazy"></div></div></div><button class="ar pv" type="button" aria-label="Previous page"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button><button class="ar nx" type="button" aria-label="Next page"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button></section>
 
 <section class="frames" aria-label="Photos from our Instagram"><div class="plane"><button type="button" style="aspect-ratio:4/5"><img src="assets/img/fr-01.webp?v=3" alt="Three hands holding up three cocktails against the curtain" loading="lazy" draggable="false"></button><button type="button" style="aspect-ratio:4/5"><img src="assets/img/fr-02.webp?v=3" alt="A bowl of pasta with a sculpted marble hand reaching for it" loading="lazy" draggable="false"></button><button type="button" style="aspect-ratio:900/1200"><img src="assets/img/fr-03.webp?v=3" alt="A cherry-topped cocktail in red light" loading="lazy" draggable="false"></button><button type="button" style="aspect-ratio:4/5"><img src="assets/img/fr-04.webp?v=3" alt="A guest hugging three glasses of beer" loading="lazy" draggable="false"></button><button type="button" style="aspect-ratio:4/5"><img src="assets/img/fr-05.webp?v=3" alt="Avocado toast with charred tomatoes" loading="lazy" draggable="false"></button><button type="button" style="aspect-ratio:4/5"><img src="assets/img/fr-06.webp?v=3" alt="Leather stools along the bar after dark" loading="lazy" draggable="false"></button><button type="button" style="aspect-ratio:4/5"><img src="assets/img/fr-07.webp?v=3" alt="A guest holding up a cork coaster that reads I enjoy being used" loading="lazy" draggable="false"></button><button type="button" style="aspect-ratio:4/5"><img src="assets/img/fr-08.webp?v=3" alt="A slice of blood orange resting on a glass" loading="lazy" draggable="false"></button><button type="button" style="aspect-ratio:1200/800"><img src="assets/img/fr-09.webp?v=3" alt="The whole team behind the bar" loading="lazy" draggable="false"></button><button type="button" style="aspect-ratio:900/1022"><img src="assets/img/fr-10.webp?v=3" alt="Glazed skewers with herbs and a dip" loading="lazy" draggable="false"></button><button type="button" style="aspect-ratio:900/1200"><img src="assets/img/fr-11.webp?v=3" alt="A bartender at work behind the glasses" loading="lazy" draggable="false"></button><button type="button" style="aspect-ratio:900/1599"><img src="assets/img/fr-12.webp?v=3" alt="Hands reaching out of the green curtain with drinks" loading="lazy" draggable="false"></button><button type="button" style="aspect-ratio:900/1200"><img src="assets/img/fr-13.webp?v=3" alt="A bowl of pasta with mushrooms, from above" loading="lazy" draggable="false"></button><button type="button" style="aspect-ratio:4/5"><img src="assets/img/fr-14.webp?v=3" alt="A guest sipping an espresso cocktail" loading="lazy" draggable="false"></button><button type="button" style="aspect-ratio:900/1600"><img src="assets/img/fr-15.webp?v=3" alt="A table beside the blue door and a mirror ringed with bulbs" loading="lazy" draggable="false"></button><button type="button" style="aspect-ratio:4/5"><img src="assets/img/fr-16.webp?v=3" alt="A martini being poured in red light" loading="lazy" draggable="false"></button><button type="button" style="aspect-ratio:4/5"><img src="assets/img/fr-17.webp?v=3" alt="A guest smiling with a glass of beer" loading="lazy" draggable="false"></button><button type="button" style="aspect-ratio:4/5"><img src="assets/img/fr-18.webp?v=3" alt="An orange cocktail beside a cut-out of two riders on a scooter" loading="lazy" draggable="false"></button><button type="button" style="aspect-ratio:4/5"><img src="assets/img/fr-19.webp?v=3" alt="Two people sharing a plate beside the clapperboard" loading="lazy" draggable="false"></button><button type="button" style="aspect-ratio:4/5"><img src="assets/img/fr-20.webp?v=3" alt="Two cocktails raised to the camera" loading="lazy" draggable="false"></button><button type="button" style="aspect-ratio:4/5"><img src="assets/img/fr-21.webp?v=3" alt="Red wine at the dressing-room mirror" loading="lazy" draggable="false"></button><button type="button" style="aspect-ratio:4/5"><img src="assets/img/fr-22.webp?v=3" alt="A red cocktail with a foam top held against the green curtain" loading="lazy" draggable="false"></button><button type="button" style="aspect-ratio:4/5"><img src="assets/img/fr-23.webp?v=3" alt="A salad being finished by hand" loading="lazy" draggable="false"></button><button type="button" style="aspect-ratio:4/5"><img src="assets/img/fr-24.webp?v=3" alt="A guest in a hat with two glasses of beer" loading="lazy" draggable="false"></button></div><div class="frames-in"><h2>Twenty-four frames</h2><p>All from our Instagram. Drag to look around.</p></div><dialog class="big"><img alt=""><p></p><button type="button" aria-label="Close photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></dialog></section>
 
@@ -91,7 +231,7 @@
 
 <section class="bye"><svg role="img" aria-label="The Green Room"><use href="#logo"/></svg><footer><p>M4, M Block, 2nd floor<br>Greater Kailash II, New Delhi 110048<br><a href="https://www.google.com/maps/search/?api=1&amp;query=The+Green+Room+by+Mia%27s+M+Block+Greater+Kailash+2+New+Delhi" target="_blank" rel="noopener">Get directions</a></p><p><a href="tel:+918130068346">+91 81300 68346</a><br><a href="https://www.instagram.com/thegreenroom.del/" target="_blank" rel="noopener">@thegreenroom.del</a></p><p>Please drink responsibly.</p></footer></section>
 <script src="assets/main.js?v=12"></script>
-<script src="assets/film.js?v=13"></script>
-<script src="assets/six.js?v=8"></script>
+<script src="assets/film.js?v=14"></script>
+<script src="assets/six.js?v=9"></script>
 </body>
 </html>

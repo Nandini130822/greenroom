@@ -133,7 +133,7 @@
   const during = (el, fn) => { let on = false, was = 0; const f = t => { if (!on) return; fn(Math.min(40, t - was) / 16.7); was = t; requestAnimationFrame(f); }; new IntersectionObserver(es => { const now = es[es.length - 1].isIntersecting; if (now && !on) { on = true; was = performance.now(); requestAnimationFrame(f); } else on = now; }).observe(el); };
 
   /* tonight's cast: the wheel */
-  {
+  if (document.querySelector('.cast')) {
     const sec = document.querySelector('.cast'), ws = [...sec.querySelectorAll('.w')], N = ws.length, G = 360 / N, who = sec.querySelector('.who');
     let a = 0, to = 0, from = 0, grab = false, cur = 0, tm;
     const off = i => wrap(i * G + a + 180, 360) - 180;

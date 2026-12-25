@@ -27,7 +27,7 @@
     b.textContent = at({ hour: 'numeric', minute: '2-digit', hour12: true });
     const where = document.createElement('span');
     where.textContent = ' in GK\u20112';
-    clock.replaceChildren(b, where, h >= 13 && h < 19 ? '. Two for one is on.' : '. Two for one, 1 to 7 pm.');
+    clock.replaceChildren(b, where, !/Sat|Sun/.test(at({ weekday: 'short' })) && h >= 13 && h < 19 ? '. Two for one is on.' : '. Two for one, Mon to Fri, 1 to 7 pm.');
   };
   tick(); setInterval(tick, 15000);
 })();
